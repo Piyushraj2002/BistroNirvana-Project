@@ -1,0 +1,2103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Culinary Excellence | Restaurant Menu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ===== CUSTOM PROPERTIES (Easy to theme) ===== */
+        :root {
+            --bg: #0e0c09;
+            --bg-elevated: #161310;
+            --bg-card: #1a1714;
+            --bg-card-hover: #201d18;
+            --text: #ede6da;
+            --text-muted: #8a8178;
+            --text-dim: #5c564e;
+            --accent: #c8a46e;
+            --accent-light: #dbb97e;
+            --accent-dim: rgba(200,164,110,0.15);
+            --border: rgba(200,164,110,0.12);
+            --border-strong: rgba(200,164,110,0.25);
+            --veg: #22c55e;
+            --nonveg: #dc2626;
+            --font-heading: 'Playfair Display', Georgia, serif;
+            --font-body: 'DM Sans', system-ui, sans-serif;
+            --max-width: 880px;
+            --nav-height: 56px;
+        }
+
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-height) + 24px); }
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            background-image:
+                radial-gradient(ellipse at 15% 50%, rgba(200,164,110,0.035) 0%, transparent 50%),
+                radial-gradient(ellipse at 85% 15%, rgba(200,164,110,0.025) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 90%, rgba(200,164,110,0.02) 0%, transparent 40%);
+            min-height: 100vh;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            text-align: center;
+            padding: 80px 24px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(200,164,110,0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero-pretitle {
+            font-family: var(--font-body);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: clamp(36px, 7vw, 56px);
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.1;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+        .hero-tagline {
+            font-family: var(--font-heading);
+            font-size: clamp(16px, 3vw, 20px);
+            font-weight: 400;
+            font-style: italic;
+            color: var(--accent);
+            margin-bottom: 36px;
+            letter-spacing: 2px;
+        }
+        .hero-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 36px;
+        }
+        .hero-divider .line {
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--accent), transparent);
+        }
+        .hero-divider .diamond {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            transform: rotate(45deg);
+        }
+        .hero-info {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+        .hero-info .address { margin-bottom: 4px; }
+        .hero-info .timings {
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+        .hero-info .phone a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .hero-info .phone a:hover { color: var(--accent); }
+
+        /* ===== STICKY NAVIGATION ===== */
+        .sticky-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--nav-height);
+            background: rgba(14,12,9,0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .sticky-nav.visible { transform: translateY(0); }
+        .nav-inner {
+            display: flex;
+            gap: 4px;
+            overflow-x: auto;
+            padding: 0 16px;
+            max-width: 100%;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .nav-inner::-webkit-scrollbar { display: none; }
+        .nav-link {
+            font-family: var(--font-body);
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 20px;
+            white-space: nowrap;
+            transition: all 0.25s ease;
+            letter-spacing: 0.3px;
+        }
+        .nav-link:hover { color: var(--text); background: rgba(200,164,110,0.08); }
+        .nav-link.active {
+            color: var(--bg);
+            background: var(--accent);
+            font-weight: 600;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .menu-container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px 80px;
+        }
+
+        /* ===== SECTION STYLING ===== */
+        .menu-section {
+            margin-top: 64px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .menu-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: clamp(24px, 4vw, 30px);
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+        .section-ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .section-ornament .line {
+            width: 40px;
+            height: 1px;
+            background: var(--border-strong);
+        }
+        .section-ornament .dot {
+            width: 5px;
+            height: 5px;
+            border: 1px solid var(--accent);
+            border-radius: 50%;
+        }
+
+        /* ===== SUBSECTION ===== */
+        .subsection {
+            margin-bottom: 36px;
+        }
+        .subsection-title {
+            font-family: var(--font-heading);
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+            letter-spacing: 0.3px;
+        }
+
+        /* ===== MENU ITEM ===== */
+        .menu-item {
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(200,164,110,0.06);
+            transition: background 0.2s;
+        }
+        .menu-item:last-child { border-bottom: none; }
+        .item-row {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+        .item-dots {
+            flex: 1;
+            border-bottom: 1px dotted var(--border-strong);
+            margin-bottom: 4px;
+            min-width: 20px;
+            transition: border-color 0.2s;
+        }
+        .menu-item:hover .item-dots { border-color: rgba(200,164,110,0.4); }
+        .item-name {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text);
+            white-space: nowrap;
+        }
+        .item-price {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--accent);
+            white-space: nowrap;
+        }
+        .item-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            padding-left: 28px;
+            line-height: 1.5;
+        }
+
+        /* ===== VEG / NON-VEG INDICATORS ===== */
+        .type-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 16px;
+            height: 16px;
+            border-radius: 2px;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+        .type-badge.veg { border: 1.5px solid var(--veg); }
+        .type-badge.veg::after {
+            content: '';
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--veg);
+        }
+        .type-badge.nonveg { border: 1.5px solid var(--nonveg); }
+        .type-badge.nonveg::after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 4.5px solid transparent;
+            border-right: 4.5px solid transparent;
+            border-bottom: 7.5px solid var(--nonveg);
+        }
+        .type-badge.both {
+            border: 1.5px solid var(--veg);
+            position: relative;
+        }
+        .type-badge.both::after {
+            content: '';
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--veg);
+        }
+        .type-badge.both .nonveg-dot {
+            position: absolute;
+            bottom: 1px;
+            right: 1px;
+            width: 0;
+            height: 0;
+            border-left: 3px solid transparent;
+            border-right: 3px solid transparent;
+            border-bottom: 5px solid var(--nonveg);
+        }
+
+        /* ===== DIETARY INFO SECTION ===== */
+        .dietary-section {
+            margin-top: 64px;
+            padding: 32px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .dietary-section.visible { opacity: 1; transform: translateY(0); }
+        .dietary-title {
+            font-family: var(--font-heading);
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 20px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+        .dietary-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .dietary-item:last-child { margin-bottom: 0; }
+        .dietary-label {
+            font-weight: 600;
+            color: var(--text);
+            white-space: nowrap;
+        }
+        .dietary-text { color: var(--text-muted); }
+
+        /* ===== FOOTER / QR SECTION ===== */
+        .qr-section {
+            text-align: center;
+            margin-top: 80px;
+            padding: 48px 24px 60px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .qr-section.visible { opacity: 1; transform: translateY(0); }
+        .qr-wrapper {
+            display: inline-block;
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+        }
+        .qr-wrapper canvas { display: block; }
+        .qr-text {
+            font-family: var(--font-heading);
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 1px;
+        }
+        .qr-subtext {
+            font-size: 13px;
+            color: var(--text-dim);
+            margin-top: 6px;
+        }
+
+        /* ===== LEGEND ===== */
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 40px;
+            padding: 16px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* ===== BACK TO TOP ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: var(--bg);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.3s, transform 0.3s, background 0.2s;
+            z-index: 90;
+            box-shadow: 0 4px 16px rgba(200,164,110,0.3);
+        }
+        .back-to-top.visible { opacity: 1; transform: translateY(0); }
+        .back-to-top:hover { background: var(--accent-light); }
+        .back-to-top svg { width: 20px; height: 20px; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 640px) {
+            .hero { padding: 60px 20px 48px; }
+            .menu-container { padding: 0 16px 60px; }
+            .menu-section { margin-top: 48px; }
+            .item-name { font-size: 14px; }
+            .item-price { font-size: 14px; }
+            .item-desc { font-size: 12px; padding-left: 26px; }
+            .subsection-title { font-size: 15px; }
+            .nav-link { font-size: 11px; padding: 6px 10px; }
+            .dietary-section { padding: 24px 20px; }
+            .dietary-item { flex-direction: column; gap: 2px; }
+            .legend { gap: 16px; font-size: 11px; }
+        }
+
+        /* ===== PRINT STYLES ===== */
+        @media print {
+            .sticky-nav, .back-to-top { display: none !important; }
+            body { background: white; color: #1a1a1a; }
+            .hero-title, .section-title { color: #1a1a1a; }
+            .hero-tagline, .item-price, .qr-text { color: #8b6914; }
+            .item-desc, .hero-info, .dietary-text { color: #555; }
+            .menu-section { opacity: 1; transform: none; }
+            .dietary-section, .qr-section { opacity: 1; transform: none; }
+            .menu-section { break-inside: avoid; }
+            .qr-wrapper { box-shadow: none; border: 1px solid #ddd; }
+        }
+ footer p {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px; /* space between text and link */
+    margin: 0;
+}
+
+footer a {
+    text-decoration: none;
+    color: #0077b5; /* LinkedIn blue */
+    font-weight: 600;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+    </style>
+</head>
+<body>
+
+    <!-- ==================== HERO ==================== -->
+    <header class="hero" id="top">
+        <p class="hero-pretitle">WELCOME TO</p>
+        <h1 class="hero-title">CULINARY EXCELLENCE OF</h1>
+        <!-- <h1 class="hero-title">Bistro Nirvana Express</h1> -->
+         <img src="copyrightimage.png" alt="" width="48%">
+        <p class="hero-tagline">Fast. Fresh. Flavorful.</p>
+        <div class="hero-divider">
+            <span class="line"></span>
+            <span class="diamond"></span>
+            <span class="line"></span>
+        </div>
+        <div class="hero-info">
+            <p class="address">Behind Hotel Heritage, Near AIIMS Rishikesh</p>
+            <p class="timings">TIMINGS: 11:00 AM – 11:00 PM</p>
+            <p class="phone">
+                Ph: <a href="tel:7906506383">7906506383</a>, <a href="tel:8650345367">8650345367</a>
+            </p>
+        </div>
+    </header>
+
+    <!-- ==================== STICKY NAV ==================== -->
+    <nav class="sticky-nav" id="stickyNav">
+        <div class="nav-inner">
+            <a href="#starters" class="nav-link" data-section="starters">Starters</a>
+            <a href="#wraps-rolls" class="nav-link" data-section="wraps-rolls">Wraps & Rolls</a>
+            <a href="#pastas" class="nav-link" data-section="pastas">Pastas</a>
+            <a href="#indian-main" class="nav-link" data-section="indian-main">Indian Main</a>
+            <a href="#chinese-main" class="nav-link" data-section="chinese-main">Chinese Main</a>
+            <a href="#rice-breads" class="nav-link" data-section="rice-breads">Rice & Breads</a>
+            <a href="#beverages" class="nav-link" data-section="beverages">Beverages</a>
+            <a href="#desserts" class="nav-link" data-section="desserts">Desserts</a>
+        </div>
+    </nav>
+
+    <!-- ==================== MENU CONTENT ==================== -->
+    <main class="menu-container">
+
+        <!-- ========== STARTERS ========== -->
+        <section class="menu-section" id="starters">
+            <div class="section-header">
+                <h2 class="section-title">STARTERS</h2>
+                <div class="section-ornament">
+                    <span class="line"></span>
+                    <span class="dot"></span>
+                    <span class="line"></span>
+                </div>
+            </div>
+
+            <!-- Chinese Delicacies -->
+            <div class="subsection">
+                <h3 class="subsection-title">Chinese Delicacies</h3>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Honey Chilli Potatoes / Gobi</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹180</span>
+                    </div>
+                    <p class="item-desc">An all-time favorite crispy starter</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Crispy Corn / Veg</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹220</span>
+                    </div>
+                    <p class="item-desc">Perfectly seasoned and deep fried crunch</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Chilli Paneer / Mushroom</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹320</span>
+                    </div>
+                    <p class="item-desc">Tossed with bell peppers and tangy dark sauces</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Chilli Chicken(H/F)</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹250/380</span>
+                    </div>
+                    <p class="item-desc">Classic Indo-Chinese style juicy chicken cubes</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Chicken Lollipop</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹350</span>
+                    </div>
+                    <p class="item-desc">Deep fried chicken drummettes wrapped in seasoning</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Drums of Heaven</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹380</span>
+                    </div>
+                    <p class="item-desc">Chicken lollipops tossed in luscious hot schezwan sauce</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Cheese Chicken Lollipop</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹450</span>
+                    </div>
+                    <p class="item-desc">Our signature starter stuffed with gooey melted cheese</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Fish Salt & Pepper</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹500</span>
+                    </div>
+                    <p class="item-desc">Flaky river fish seasoned lightly with black pepper</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Fish Chilli Garlic</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹500</span>
+                    </div>
+                    <p class="item-desc">Zesty combination of fresh minced garlic & chillies</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge both"><span class="nonveg-dot"></span></span>
+                        <span class="item-name">Spring Roll</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹120 / 190</span>
+                    </div>
+                    <p class="item-desc">Crispy wrapped golden rolls packed with vegetables</p>
+                </div>
+            </div>
+
+            <!-- Special Chicken Wings -->
+            <div class="subsection">
+                <h3 class="subsection-title">Special Chicken Wings</h3>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Crispy Fried Wings</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹320</span>
+                    </div>
+                    <p class="item-desc">Simple, elegant crunchy southern golden style</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">American BBQ Wings</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹320</span>
+                    </div>
+                    <p class="item-desc">Smoky woodfire style traditional sweet hickory sauce</p>
+                </div>
+            </div>
+
+            <!-- Special 65 -->
+            <div class="subsection">
+                <h3 class="subsection-title">Special 65</h3>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Chicken 65 (Half / Full)</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹250 / 300</span>
+                    </div>
+                    <p class="item-desc">Classic southern tempering of curry leaves & spices</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Gobi / Paneer 65</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹250/300</span>
+                    </div>
+                    <p class="item-desc">Spiced operational alternative with yogurt base glaze</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Fish 65</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹450</span>
+                    </div>
+                    <p class="item-desc">Lightly battered, deeply seasoned fish nuggets</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Chicken Banjara</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹400</span>
+                    </div>
+                    <p class="item-desc">Tender chicken pieces coated in a flavorful, spiced yogurt marinade.</p>
+                </div>
+            </div>
+
+            <!-- International Starters -->
+            <div class="subsection">
+                <h3 class="subsection-title">International Starters</h3>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Israeli Salad</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹150</span>
+                    </div>
+                    <p class="item-desc">Finely diced cucumbers, tomatoes, and onions with olive oil</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Hummus and Pita</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹150</span>
+                    </div>
+                    <p class="item-desc">Creamy traditional chickpea spread paired with soft pita bread</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Mex Cheese Cromosqué</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹350 / 420</span>
+                    </div>
+                    <p class="item-desc">Gooey deep-fried Mexican spiced cheese croquettes</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Grilled Chicken</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹350</span>
+                    </div>
+                    <p class="item-desc">Succulent chicken breast charred gently with herbs</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Fish and Chips</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹480</span>
+                    </div>
+                    <p class="item-desc">Classic British style crispy battered fish with potato fries</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Crispy Fried Chicken Legs (5 / 10 Pcs)</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹400 / 750</span>
+                    </div>
+                    <p class="item-desc">Perfect party shareable classic crispy golden crusted bucket</p>
+                </div>
+            </div>
+
+            <!-- Tandoori Starters -->
+            <div class="subsection">
+                <h3 class="subsection-title">Tandoori Starters</h3>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Tandoori Soya Chaap</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹220</span>
+                    </div>
+                    <p class="item-desc">Marinated soy chops grilled slowly over charcoal</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Malai Soya Chaap</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹250</span>
+                    </div>
+                    <p class="item-desc">Rich preparation folded with fresh cream and cashews</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Stuffed Mushroom Tikka</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹280</span>
+                    </div>
+                    <p class="item-desc">Button mushrooms packed with spiced cottage cheese layers</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Masala Paneer Tikka</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹280</span>
+                    </div>
+                    <p class="item-desc">Classic tandoor fired cottage cheese blocks with onions</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Achari Paneer Tikka</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹280</span>
+                    </div>
+                    <p class="item-desc">Tangy pickling spice marinade over soft paneer chunks</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Hariyali Paneer Tikka</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹300</span>
+                    </div>
+                    <p class="item-desc">Freshly ground mint, coriander, and green chilli paste infusion</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Mutton Seekh</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹300</span>
+                    </div>
+                    <p class="item-desc">Finely minced skewered lamb packed with rich royal herbs</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Makhmali Malai Paneer Tikka</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹350</span>
+                    </div>
+                    <p class="item-desc">Extremely soft cottage cheese melts glazed with heavy cream</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Chicken Malai Tikka</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹400</span>
+                    </div>
+                    <p class="item-desc">Velvety tandoori chicken cubes flavored with cardamom</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Chicken Tangri Kebab</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹380</span>
+                    </div>
+                    <p class="item-desc">Charcoal roasted chicken drumsticks marinated lightly</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Chicken Seekh Kebab</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹250</span>
+                    </div>
+                    <p class="item-desc">Skewered minced chicken loaded with fresh green aromatics</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Lehsuni Fish Tikka</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹480</span>
+                    </div>
+                    <p class="item-desc">Bold pungent fresh crushed garlic marination over river fish</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Achari Fish Tikka</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹480</span>
+                    </div>
+                    <p class="item-desc">Tangy local pickling spices infused fish skewers</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Amritsari Fish Tikka</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹500</span>
+                    </div>
+                    <p class="item-desc">Gram flour crusted carom seed infused crispy fried fish</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Chicken Mughlai Tikka</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹350</span>
+                    </div>
+                    <p class="item-desc">Rich egg-white coated velvety marinated luxury kebabs</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Veg Tandoori Platter</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹650</span>
+                    </div>
+                    <p class="item-desc">An assortment of our finest vegetarian tandoori items</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Non-Veg Tandoori Platter</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹950</span>
+                    </div>
+                    <p class="item-desc">The ultimate meat lover's tandoor platter collection</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Tandoori Chicken (Half / Full)</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹250 / 440</span>
+                    </div>
+                    <p class="item-desc">Traditional bone-in red yogurt marinade fire roasted</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Afghani Chicken (Half / Full)</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹260 / 460</span>
+                    </div>
+                    <p class="item-desc">Mild, creamy cashew and cheese based whole grilled chicken</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Hara bhara kebab</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹250</span>
+                    </div>
+                    <p class="item-desc">Crispy pan-fried patties made with spinach, peas, and fresh herbs.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== WRAPS, ROLLS & SANDWICHES ========== -->
+        <section class="menu-section" id="wraps-rolls">
+            <div class="section-header">
+                <h2 class="section-title">WRAPS, ROLLS & SANDWICHES</h2>
+                <div class="section-ornament">
+                    <span class="line"></span>
+                    <span class="dot"></span>
+                    <span class="line"></span>
+                </div>
+            </div>
+
+            <!-- Desi Rolls -->
+            <div class="subsection">
+                <h3 class="subsection-title">Desi Rolls (House Delicacy, a Must Try!)</h3>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Egg Roll</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹150</span>
+                    </div>
+                    <p class="item-desc">Classic street style layered egg paratha roll</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Special Veggie Roll</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹180</span>
+                    </div>
+                    <p class="item-desc">Sauteed crunchy garden vegetables with tangy chutney</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Paneer Roll</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹250</span>
+                    </div>
+                    <p class="item-desc">Spiced paneer cubes wrapped in a flaky flatbread</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Chicken Roll</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹280</span>
+                    </div>
+                    <p class="item-desc">Tender pulled chicken tikka pieces rolled to perfection</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Shawarma Roll (Chicken)</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹320</span>
+                    </div>
+                    <p class="item-desc">Slow-roasted shaved chicken wrapped with garlic mayonnaise</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Chicken Seekh Roll</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹280</span>
+                    </div>
+                    <p class="item-desc">Melt-in-the-mouth chicken kebab nestled inside fresh roll</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Mutton Roll</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹300</span>
+                    </div>
+                    <p class="item-desc">Slow cooked spiced lamb chunks with sliced onions</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Mutton Seekh Roll</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹320</span>
+                    </div>
+                    <p class="item-desc">Premium lamb seekh wrapped elegantly with mint sauce</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Chicken rock and roll</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹480</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sandwiches -->
+            <div class="subsection">
+                <h3 class="subsection-title">Sandwiches</h3>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Veggie Delight</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹160</span>
+                    </div>
+                    <p class="item-desc">Fresh raw crisp vegetables layered with herb mayo spreads</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Chicken Delight</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹250</span>
+                    </div>
+                    <p class="item-desc">Shredded chicken and creamy dressing toasted beautifully</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== PASTAS ========== -->
+        <section class="menu-section" id="pastas">
+            <div class="section-header">
+                <h2 class="section-title">PASTAS</h2>
+                <div class="section-ornament">
+                    <span class="line"></span>
+                    <span class="dot"></span>
+                    <span class="line"></span>
+                </div>
+                <p style="color:var(--text-muted); font-size:13px; margin-top:8px;">Choice of Veg / Chicken</p>
+            </div>
+
+            <div class="subsection">
+                <h3 class="subsection-title">Italian Handcrafted Pastas</h3>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge both"><span class="nonveg-dot"></span></span>
+                        <span class="item-name">Pasta alla Arrabiata</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹220 / 260</span>
+                    </div>
+                    <p class="item-desc">Fiery traditional Italian tomato sauce, melted cheese, red pepper flakes</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge both"><span class="nonveg-dot"></span></span>
+                        <span class="item-name">Creamy Pasta Salad</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹200 / 260</span>
+                    </div>
+                    <p class="item-desc">Chilled short pasta salad base crafted over rich premium white mayo blend</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge both"><span class="nonveg-dot"></span></span>
+                        <span class="item-name">Pasta Alfredo Spinaci</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹260 / 320</span>
+                    </div>
+                    <p class="item-desc">Luxurious rich white dairy sauce loaded with tender spinach & earthy mushrooms</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge both"><span class="nonveg-dot"></span></span>
+                        <span class="item-name">Lasagna</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹260 / 300</span>
+                    </div>
+                    <p class="item-desc">Baked sheets layered carefully with cheese, choice toppings and rich sauces</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== INDIAN MAIN COURSE ========== -->
+        <section class="menu-section" id="indian-main">
+            <div class="section-header">
+                <h2 class="section-title">INDIAN MAIN COURSE</h2>
+                <div class="section-ornament">
+                    <span class="line"></span>
+                    <span class="dot"></span>
+                    <span class="line"></span>
+                </div>
+            </div>
+
+            <!-- Vegetarian Specialties -->
+            <div class="subsection">
+                <h3 class="subsection-title">Vegetarian Specialties (Half / Full)</h3>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Aloo Jeera</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹120 / 180</span>
+                    </div>
+                    <p class="item-desc">Cumin tempered dry potatoes with fresh coriander</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Aloo Gobhi</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹140 / 200</span>
+                    </div>
+                    <p class="item-desc">Homestyle comforting cauliflower and potato stir fry</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Yellow Dal Tadka</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹120 / 200</span>
+                    </div>
+                    <p class="item-desc">Lentils tempered cleanly with cumin, garlic, and bright ghee</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Mix Veggies</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹150 / 260</span>
+                    </div>
+                    <p class="item-desc">Seasonal farm fresh vegetables tossed together in thick masala gravy</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Mushroom Matar Masala</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹150 / 260</span>
+                    </div>
+                    <p class="item-desc">Earthy mushrooms and sweet green peas cooked in tomato rich base</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Palak Paneer / Matar Paneer</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹150 / 260</span>
+                    </div>
+                    <p class="item-desc">Choice of smooth pureed spinach or green peas cottage cheese curries</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Dal Makhani</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹150 / 250</span>
+                    </div>
+                    <p class="item-desc">Slow overnight simmered black lentils finished with fresh white butter</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Paneer Butter Masala</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹160 / 260</span>
+                    </div>
+                    <p class="item-desc">Slightly sweet, immensely smooth buttery tomato cashew cream gravy</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Kadhai Paneer</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹170 / 280</span>
+                    </div>
+                    <p class="item-desc">Cottage cheese tossed with bell peppers and freshly pounded coriander seeds</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Dum Aloo Kashmiri</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹180 / 340</span>
+                    </div>
+                    <p class="item-desc">Deep-fried potatoes simmered slow in spicy rich fennel-yogurt red gravy</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Shahi Paneer</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹180 / 290</span>
+                    </div>
+                    <p class="item-desc">Royal mughlai recipe of cottage cheese cubes in white nutty cream gravy</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Malai Kofta</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹190 / 350</span>
+                    </div>
+                    <p class="item-desc">Delicate fried paneer potato dumplings floating in rich velvety yellow gravy</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Paneer Tikka Masala</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹200 / 320</span>
+                    </div>
+                    <p class="item-desc">Tandoor grilled cottage cheese tikka tossed inside a vibrant spicy gravy</p>
+                </div>
+            </div>
+
+            <!-- Non-Vegetarian Specialities -->
+            <div class="subsection">
+                <h3 class="subsection-title">Non-Vegetarian Specialities (Half / Full)</h3>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Egg Curry</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹220</span>
+                    </div>
+                    <p class="item-desc">Boiled fried eggs nestled in home-style onion ginger gravy</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Chicken Tikka Masala Curry (6 Pc)</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹390</span>
+                    </div>
+                    <p class="item-desc">Boneless chicken tikka bits simmered in smoky spicy orange onion gravy</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Fish Tikka Masala Curry</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹300 / 520</span>
+                    </div>
+                    <p class="item-desc">Tandoori grilled fish chunks tossed gently in spicy masala reduction</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Chicken Home-style Curry</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹260 / 450</span>
+                    </div>
+                    <p class="item-desc">Light, comforting, thin homestyle chicken curry just like home</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Pahadi Mutton Curry</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹320 / 520</span>
+                    </div>
+                    <p class="item-desc">Local mountain style robust goat meat curry enriched with regional herbs</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Chicken Korma</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹320 / 490</span>
+                    </div>
+                    <p class="item-desc">Mughlai style slow stewed chicken in caramelized onion yogurt gravy</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Kadhai Chicken</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹290 / 500</span>
+                    </div>
+                    <p class="item-desc">Chicken stir fried on wok with thick coarsely grounded whole spices</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Mutton Korma</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹320 / 520</span>
+                    </div>
+                    <p class="item-desc">A rich fragrant lamb stew garnished with slivered almonds</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Tawa Chicken</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹320 / 490</span>
+                    </div>
+                    <p class="item-desc">Spicy semi-dry pan-fried chicken dish tossed with onions & tomatoes</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Butter Chicken</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹350 / 550</span>
+                    </div>
+                    <p class="item-desc">World-famous tandoori chicken shreds inside creamy rich sweet tomato gravy</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== CHINESE MAIN COURSE ========== -->
+        <section class="menu-section" id="chinese-main">
+            <div class="section-header">
+                <h2 class="section-title">CHINESE MAIN COURSE</h2>
+                <div class="section-ornament">
+                    <span class="line"></span>
+                    <span class="dot"></span>
+                    <span class="line"></span>
+                </div>
+            </div>
+
+            <!-- Gravies & Curries -->
+            <div class="subsection">
+                <h3 class="subsection-title">Gravies & Curries (Half / Full)</h3>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Vegetable Manchurian Gravy</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹160 / 320</span>
+                    </div>
+                    <p class="item-desc">Fried mixed vegetable balls in classic dark soy garlic cilantro sauce</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Paneer Chilli / Mushroom</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹180 / 320</span>
+                    </div>
+                    <p class="item-desc">Soft cottage cheese chunks cooked in your choice of spicy gravies</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Chicken Chilli</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹190 / 350</span>
+                    </div>
+                    <p class="item-desc">Classic Chinese diced chicken options made tailored to your preferred heat</p>
+                </div>
+            </div>
+
+            <!-- Rice & Noodles -->
+            <div class="subsection">
+                <h3 class="subsection-title">Rice & Noodles (Veg / Egg / Chicken)</h3>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge both"><span class="nonveg-dot"></span></span>
+                        <span class="item-name">Fried Rice</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹180 / 220 / 250</span>
+                    </div>
+                    <p class="item-desc">Wok tossed long grain rice paired with finely shredded greens</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge both"><span class="nonveg-dot"></span></span>
+                        <span class="item-name">Hakka Noodles</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹180 / 220 / 250</span>
+                    </div>
+                    <p class="item-desc">Classic stir fried savory noodles loaded with julienned vegetables</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== RICE, BREADS & ACCOMPANIMENTS ========== -->
+        <section class="menu-section" id="rice-breads">
+            <div class="section-header">
+                <h2 class="section-title">RICE, BREADS & ACCOMPANIMENTS</h2>
+                <div class="section-ornament">
+                    <span class="line"></span>
+                    <span class="dot"></span>
+                    <span class="line"></span>
+                </div>
+            </div>
+
+            <!-- Matka Dum Biryanis -->
+            <div class="subsection">
+                <h3 class="subsection-title">Matka Dum Biryanis</h3>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Matka Veg Biryani</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹290</span>
+                    </div>
+                    <p class="item-desc">Slow dum-cooked spiced basmati rice layer inside clay pots</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Matka Chicken Biryani</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹390</span>
+                    </div>
+                    <p class="item-desc">Fragrant saffron rice cooked layered with juicy tender chicken</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Matka Mutton Biryani</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹550</span>
+                    </div>
+                    <p class="item-desc">Traditional ultimate standard long grain rice slow steamed with goat meat</p>
+                </div>
+            </div>
+
+            <!-- Artisanal Breads & Rice Options -->
+            <div class="subsection">
+                <h3 class="subsection-title">Artisanal Breads & Rice Options</h3>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Tandoori Roti (Plain / Butter)</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹15 / 20</span>
+                    </div>
+                    <p class="item-desc">Whole wheat clay oven flatbread</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Tawa Roti (Plain / Butter)</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹20 / 25</span>
+                    </div>
+                    <p class="item-desc">Traditional home style iron griddle flatbread</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Naan (Plain / Butter / Garlic)</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹30 / 40 / 50</span>
+                    </div>
+                    <p class="item-desc">Fine leavened flour flatbread baked to blistered perfection</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Rumali Roti</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹30</span>
+                    </div>
+                    <p class="item-desc">Paper-thin soft large folded delicacy flatbread</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Paratha (Lachha / Pudina)</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹40 / 50</span>
+                    </div>
+                    <p class="item-desc">Multi-layered flaky crispy flatbread or mint-dusted variant</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Missi Roti (Plain / Butter)</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹40 / 50</span>
+                    </div>
+                    <p class="item-desc">Gram flour flatbread packed with chopped onions and carom seeds</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Rice (Steam / Jeera / Lemon)</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹70 / 90 / 100</span>
+                    </div>
+                    <p class="item-desc">Choice of simple fluffed basmati, cumin tempered or tangy lemon variant</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Stuffed Naan (Cheese)</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹120</span>
+                    </div>
+                    <p class="item-desc">Premium flatbread bursting with melted gooey cheese inside</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge nonveg"></span>
+                        <span class="item-name">Chicken / Mutton Keema Naan</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹120 / 160</span>
+                    </div>
+                    <p class="item-desc">Leavened flatbread stuffed heavily with spiced minced savory meats</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Veg Pulao</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹180</span>
+                    </div>
+                    <p class="item-desc">Mildly spiced basmati rice tossed with garden sweet vegetables</p>
+                </div>
+            </div>
+
+            <!-- Add-ons & Accoutrements -->
+            <div class="subsection">
+                <h3 class="subsection-title">Add-ons & Accoutrements</h3>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Papad (Roasted / Masala)</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹40 / 80</span>
+                    </div>
+                    <p class="item-desc">Crispy lentil wafer served plain or loaded with chopped salad</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Raita (Boondi / Veg)</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹80 / 100</span>
+                    </div>
+                    <p class="item-desc">Chilled seasoned yogurt with crispy chickpea flour drops or garden greens</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Green Salad</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹100</span>
+                    </div>
+                    <p class="item-desc">Freshly sliced onions, cucumbers, carrots, and spicy green chillies</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== BEVERAGES ========== -->
+        <section class="menu-section" id="beverages">
+            <div class="section-header">
+                <h2 class="section-title">BEVERAGE</h2>
+                <div class="section-ornament">
+                    <span class="line"></span>
+                    <span class="dot"></span>
+                    <span class="line"></span>
+                </div>
+            </div>
+
+            <!-- Cold Beverage -->
+            <div class="subsection">
+                <h3 class="subsection-title">Cold Beverage</h3>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Cold Coffee</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹100</span>
+                    </div>
+                    <p class="item-desc">Rich, creamy espresso blended perfectly with chilled milk and a touch of sweetness.</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Oreo Shake</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹120</span>
+                    </div>
+                    <p class="item-desc">A decadent, creamy blend of vanilla ice cream and crushed Oreo cookies, topped with chocolate drizzle.</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Banana Shake</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹110</span>
+                    </div>
+                    <p class="item-desc">Fresh, ripe bananas blended into a thick, wholesome, and naturally sweet milky delight.</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Lemonana</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹100</span>
+                    </div>
+                    <p class="item-desc">A refreshing beverage made by blending freshly squeezed lemon juice, fresh mint leaves, water and a sweetener with ice.</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Vergin Mojito</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹100</span>
+                    </div>
+                    <p class="item-desc">A crisp, classic cooler packed with muddled fresh mint, zesty lime, and a sparkling finish.</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Lassi (Sweet & Salted)</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹80/60</span>
+                    </div>
+                    <p class="item-desc">Traditional, thick churned yogurt drink, served chilled in your choice of sweet or savory flavor.</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Pineapple Lassi</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹140</span>
+                    </div>
+                    <p class="item-desc">A tropical twist on the classic lassi, blending creamy yogurt with sweet, tangy pineapple pulp.</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Blue Lagoon</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹120</span>
+                    </div>
+                    <p class="item-desc">A vibrant, refreshing mocktail featuring citrusy blue curaçao, lime, and a fizzy sprite splash.</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Mango Shake (seasonal)</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹120</span>
+                    </div>
+                    <p class="item-desc">The ultimate summer treat made with lush, juicy mangoes blended to rich, velvety perfection.</p>
+                </div>
+            </div>
+
+            <!-- Hot Beverage -->
+            <div class="subsection">
+                <h3 class="subsection-title">Hot Beverage</h3>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Tea</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹30</span>
+                    </div>
+                    <p class="item-desc">A comforting, classic blend of premium tea leaves brewed to perfection with milk and a touch of warmth.</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Hot Coffee</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹60</span>
+                    </div>
+                    <p class="item-desc">A rich, aromatic brew made from freshly roasted beans, served piping hot to kickstart your day.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== DESSERTS ========== -->
+        <section class="menu-section" id="desserts">
+            <div class="section-header">
+                <h2 class="section-title">DESSERTS</h2>
+                <div class="section-ornament">
+                    <span class="line"></span>
+                    <span class="dot"></span>
+                    <span class="line"></span>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3 class="subsection-title">Sweet Confessions</h3>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Gulab Jamun</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹80</span>
+                    </div>
+                    <p class="item-desc">Warm, deep-fried berry-sized milk solid balls reduced in sweet cardamom syrup</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Banoffee Pie</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹100</span>
+                    </div>
+                    <p class="item-desc">English pastry dessert made of bananas, rich whipping cream, and thick sweet toffee layers</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Hot Brownie</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹100</span>
+                    </div>
+                    <p class="item-desc">Fudgy, deeply decadent dense chocolate cake slab served piping hot</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Nutella Banana Pancake</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹160</span>
+                    </div>
+                    <p class="item-desc">Fluffy hot golden hotcakes loaded with hazelnut spread and ripe banana slices</p>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-row">
+                        <span class="type-badge veg"></span>
+                        <span class="item-name">Momo Bitan (Nutella)</span>
+                        <span class="item-dots"></span>
+                        <span class="item-price">₹250</span>
+                    </div>
+                    <p class="item-desc">A special recipe named after our creative guest Bitan who shared it with us!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== DIETARY & SERVICE INFORMATION ========== -->
+        <div class="dietary-section" id="dietary-info">
+            <h3 class="dietary-title">DIETARY & SERVICE INFORMATION</h3>
+
+            <div class="dietary-item">
+                <span class="dietary-label">Dietary Choices:</span>
+                <span class="dietary-text">Options for Veg, Non-Veg, and Vegan items are available throughout our sections. Please ask your server for precise designations.</span>
+            </div>
+
+            <div class="dietary-item">
+                <span class="dietary-label">Gluten-Free:</span>
+                <span class="dietary-text">Specific Gluten-Free dishes are carefully prepared upon request and may take up to 30 minutes to serve.</span>
+            </div>
+
+            <div class="dietary-item">
+                <span class="dietary-label">Customization:</span>
+                <span class="dietary-text">Let us know your preferred spice levels (Mild, Medium, or Spicy) while placing your order.</span>
+            </div>
+
+            <div class="dietary-item">
+                <span class="dietary-label">Taxation:</span>
+                <span class="dietary-text">Goods & Services Tax (GST) is extra and applicable as per regulations.</span>
+            </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="legend">
+            <div class="legend-item">
+                <span class="type-badge veg"></span>
+                <span>Vegetarian</span>
+            </div>
+            <div class="legend-item">
+                <span class="type-badge nonveg"></span>
+                <span>Non-Vegetarian</span>
+            </div>
+            <div class="legend-item">
+                <span class="type-badge both"><span class="nonveg-dot"></span></span>
+                <span>Veg & Non-Veg Options</span>
+            </div>
+        </div>
+
+        <!-- ========== QR CODE SECTION ========== -->
+        <div class="qr-section" id="qr-section">
+            <div class="qr-wrapper">
+                <!-- REPLACE: Swap this canvas with your actual QR code <img> tag -->
+                <!-- <canvas id="qrCanvas" width="180" height="180"></canvas> -->
+                 <img src="qrcode.jpeg" alt="QRcode" width="180" height="180" >
+            </div>
+            <p class="qr-text">Scan me to pay your bill</p>
+            <p class="qr-subtext">Behind Hotel Heritage, Near AIIMS Rishikesh</p>
+        </div>
+        
+    </main>
+   <footer>
+    <p>
+        Contact Developer
+        <a href="https://www.linkedin.com/in/piyush-raj-b0a915176/" target="_blank">
+            LinkedIn
+        </a>
+    </p>
+    </footer>
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <script>
+        /* ============================================================
+           STICKY NAVIGATION - Show/hide based on scroll position
+           ============================================================ */
+        const stickyNav = document.getElementById('stickyNav');
+        const hero = document.querySelector('.hero');
+        const backToTop = document.getElementById('backToTop');
+
+        function handleScroll() {
+            const heroBottom = hero.getBoundingClientRect().bottom;
+            const scrollY = window.scrollY;
+
+            // Show sticky nav after hero
+            if (heroBottom < 0) {
+                stickyNav.classList.add('visible');
+            } else {
+                stickyNav.classList.remove('visible');
+            }
+
+            // Show back to top after scrolling 600px
+            if (scrollY > 600) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        }
+
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        handleScroll();
+
+        // Back to top click
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        /* ============================================================
+           ACTIVE NAV LINK - Highlight based on visible section
+           ============================================================ */
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('.menu-section');
+
+        const navObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.id;
+                    navLinks.forEach(link => {
+                        link.classList.toggle('active', link.getAttribute('data-section') === id);
+                    });
+                }
+            });
+        }, {
+            rootMargin: '-30% 0px -60% 0px',
+            threshold: 0
+        });
+
+        sections.forEach(section => navObserver.observe(section));
+
+        /* ============================================================
+           FADE-IN ANIMATION - Sections appear on scroll
+           ============================================================ */
+        const fadeElements = document.querySelectorAll('.menu-section, .dietary-section, .qr-section');
+
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    fadeObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            rootMargin: '0px 0px -60px 0px',
+            threshold: 0.05
+        });
+
+        fadeElements.forEach(el => fadeObserver.observe(el));
+
+        /* ============================================================
+           QR CODE PLACEHOLDER - Draws a visual QR-like pattern
+           REPLACE: To use your actual QR code, delete the <canvas>
+           above and use: <img src="your-qr-code.png" alt="QR Code" width="180" height="180">
+           ============================================================ */
+        (function drawQRPlaceholder() {
+            const canvas = document.getElementById('qrCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const size = canvas.width;
+            const modules = 25;
+            const ms = size / modules;
+
+            // White background
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, size, size);
+
+            ctx.fillStyle = '#000000';
+
+            // Draw finder pattern (corner squares)
+            function drawFinder(x, y) {
+                // Outer
+                ctx.fillRect(x, y, 7 * ms, ms);
+                ctx.fillRect(x, y + 6 * ms, 7 * ms, ms);
+                ctx.fillRect(x, y, ms, 7 * ms);
+                ctx.fillRect(x + 6 * ms, y, ms, 7 * ms);
+                // Inner fill
+                ctx.fillRect(x + 2 * ms, y + 2 * ms, 3 * ms, 3 * ms);
+            }
+
+            drawFinder(0, 0);
+            drawFinder((modules - 7) * ms, 0);
+            drawFinder(0, (modules - 7) * ms);
+
+            // Timing patterns
+            for (let i = 8; i < modules - 8; i++) {
+                if (i % 2 === 0) {
+                    ctx.fillRect(i * ms, 6 * ms, ms, ms);
+                    ctx.fillRect(6 * ms, i * ms, ms, ms);
+                }
+            }
+
+            // Alignment pattern (for 25x25, at position 18,18)
+            function drawAlignment(cx, cy) {
+                ctx.fillRect(cx - 2 * ms, cy - 2 * ms, 5 * ms, ms);
+                ctx.fillRect(cx - 2 * ms, cy + 2 * ms, 5 * ms, ms);
+                ctx.fillRect(cx - 2 * ms, cy - ms, ms, 3 * ms);
+                ctx.fillRect(cx + 2 * ms, cy - ms, ms, 3 * ms);
+                ctx.fillRect(cx, cy, ms, ms);
+            }
+            drawAlignment(18 * ms, 18 * ms);
+
+            // Seeded random for consistent pattern
+            let seed = 42;
+            function seededRandom() {
+                seed = (seed * 16807 + 0) % 2147483647;
+                return (seed - 1) / 2147483646;
+            }
+
+            // Fill data area with random-looking modules
+            for (let row = 0; row < modules; row++) {
+                for (let col = 0; col < modules; col++) {
+                    // Skip finder patterns
+                    if (row < 8 && col < 8) continue;
+                    if (row < 8 && col > modules - 9) continue;
+                    if (row > modules - 9 && col < 8) continue;
+                    // Skip timing patterns
+                    if (row === 6 || col === 6) continue;
+                    // Skip alignment pattern area
+                    if (row >= 16 && row <= 20 && col >= 16 && col <= 20) continue;
+
+                    if (seededRandom() > 0.52) {
+                        ctx.fillRect(col * ms, row * ms, ms, ms);
+                    }
+                }
+            }
+        })();
+    </script>
+</body>
+</html>
